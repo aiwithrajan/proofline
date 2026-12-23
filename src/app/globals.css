@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1eee7;
+  --border-hairline: #e4e0d5;
+  --ink-primary: #16181d;
+  --ink-secondary: #525763;
+  --ink-muted: #767b87;
+  --accent-navy: #1d3557;
+  --accent-navy-hover: #152842;
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    Cambria, "Times New Roman", serif;
+}
+
+.font-mono-tech {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+}
+
+/* Smooth print sheet output */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-full {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@keyframes pulse-border {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-border 1.8s ease-in-out infinite;
+}

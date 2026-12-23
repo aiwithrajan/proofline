@@ -1,0 +1,289 @@
+import { SAMPLE_DRAFTS } from "./samples";
+import type { AuditResult, ClaimAudit } from "./types";
+
+/**
+ * Clearly labeled offline preview snapshot built strictly from verified
+ * OpenAlex/CrossRef records retrieved on 2026-12-24 during development.
+ * Never presented as a live AI execution — always badged as an illustrative snapshot.
+ */
+export function getIllustrativeSnapshot(): AuditResult {
+  const sample = SAMPLE_DRAFTS[0];
+  const text = sample.text;
+
+  const spanOf = (needle: string) => {
+    const startIndex = text.indexOf(needle);
+    return {
+      startIndex,
+      endIndex: startIndex >= 0 ? startIndex + needle.length : -1,
+    };
+  };
+
+  const c1 =
+    "Retrieval-augmented generation pairs pre-trained language models with an explicit non-parametric memory to improve performance on knowledge-intensive NLP tasks and support provenance (Lewis et al., 2020; doi:10.48550/arxiv.2005.11401).";
+  const c2 =
+    "Recent reviews prove that ChatGPT always eliminates learning gaps and completely replaces traditional evaluation risks in higher education (Rahman & Watanobe, 2023; doi:10.3390/app13095783).";
+  const c3 =
+    "In clinical education benchmarks, the MultiMedQA evaluation relied on a 120-billion parameter PaLM model to assess medical question answering (Singhal et al., 2023; doi:10.1038/s41586-023-06291-2).";
+  const c4 =
+    "Furthermore, a multi-campus trial of 4,200 undergraduates showed AI grading improved final exam scores by 38% (Hargrove & Lindholm, 2025; doi:10.1038/s41586-025-99999-z).";
+
+  const claims: ClaimAudit[] = [
+    {
+      id: "claim-1",
+      rawText: c1,
+      normalizedClaim: c1.replace(/\([^)]*\)/g, "").trim(),
+      ...spanOf(c1),
+      causalStrength: "descriptive",
+      citation: {
+        raw: "(Lewis et al., 2020; doi:10.48550/arxiv.2005.11401)",
+        doi: "10.48550/arxiv.2005.11401",
+        authors: ["Lewis"],
+        year: 2020,
+      },
+      verdict: "VERIFIED",
+      confidence: "high",
+      rationale:
+        "Retrieved OpenAlex record matches DOI, author, and year exactly; the abstract directly describes pairing pre-trained models with explicit non-parametric memory for knowledge-intensive tasks and provenance.",
+      verbatimQuote:
+        "Pre-trained models with a differentiable access mechanism to explicit non-parametric memory can overcome this issue",
+      evidenceSource: {
+        sourceApi: "openalex",
+        id: "https://doi.org/10.48550/arxiv.2005.11401",
+        title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        authors: ["Patrick Lewis", "Ethan Perez", "Aleksandra Piktus"],
+        year: 2020,
+        venue: "arXiv / NeurIPS",
+        doi: "10.48550/arxiv.2005.11401",
+        url: "https://doi.org/10.48550/arxiv.2005.11401",
+        abstract:
+          "Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited... Pre-trained models with a differentiable access mechanism to explicit non-parametric memory can overcome this issue.",
+        isRetracted: false,
+        citedByCount: null,
+        match: {
+          doiExact: true,
+          titleSimilarity: 0.72,
+          authorOverlap: 1,
+          yearDelta: 0,
+          compositeScore: 0.98,
+        },
+      },
+      candidatesChecked: 2,
+      apisQueried: ["openalex", "crossref"],
+      numericChecks: [],
+      causalFlag: {
+        flagged: false,
+        claimSignals: [],
+        sourceHedgingSignals: ["limited"],
+        note: "No strong causal overreach markers detected.",
+      },
+      metadataWarnings: [],
+      retractionAlert: null,
+      suggestedRewrite: null,
+      abstentionReason: null,
+      guardrailApplied: null,
+      counterEvidence: [],
+      editState: "pending",
+    },
+    {
+      id: "claim-2",
+      rawText: c2,
+      normalizedClaim: c2.replace(/\([^)]*\)/g, "").trim(),
+      ...spanOf(c2),
+      causalStrength: "causal",
+      citation: {
+        raw: "(Rahman & Watanobe, 2023; doi:10.3390/app13095783)",
+        doi: "10.3390/app13095783",
+        authors: ["Rahman", "Watanobe"],
+        year: 2023,
+      },
+      verdict: "OVERCLAIMED",
+      confidence: "high",
+      rationale:
+        "The cited review explicitly weighs both opportunities AND threats (including cheating, diminished critical thinking, and difficulty evaluating outputs). The draft exaggerates this with absolute terms ('prove', 'always eliminates', 'completely replaces').",
+      verbatimQuote:
+        "However, ChatGPT poses different threats to the traditional education and research system, including the possibility of cheating on online exams, human-like text generation, diminished critical thinking skills, and difficulties in evaluating information generated by ChatGPT.",
+      evidenceSource: {
+        sourceApi: "openalex",
+        id: "https://doi.org/10.3390/app13095783",
+        title: "ChatGPT for Education and Research: Opportunities, Threats, and Strategies",
+        authors: ["Md. Mostafizer Rahman", "Yutaka Watanobe"],
+        year: 2023,
+        venue: "Applied Sciences",
+        doi: "10.3390/app13095783",
+        url: "https://doi.org/10.3390/app13095783",
+        abstract:
+          "This technology offers exciting opportunities for students and educators, including personalized feedback, increased accessibility, interactive conversations, lesson preparation, evaluation, and new ways to teach complex concepts. However, ChatGPT poses different threats to the traditional education and research system, including the possibility of cheating on online exams, human-like text generation, diminished critical thinking skills, and difficulties in evaluating information generated by ChatGPT.",
+        isRetracted: false,
+        citedByCount: null,
+        match: {
+          doiExact: true,
+          titleSimilarity: 0.45,
+          authorOverlap: 1,
+          yearDelta: 0,
+          compositeScore: 0.98,
+        },
+      },
+      candidatesChecked: 2,
+      apisQueried: ["openalex", "crossref"],
+      numericChecks: [],
+      causalFlag: {
+        flagged: true,
+        claimSignals: ["proves", "always", "eliminates", "completely replaces"],
+        sourceHedgingSignals: ["opportunities and threats"],
+        note: "Draft uses strong language (proves, always, eliminates, completely replaces) while source abstract explicitly frames opportunities alongside threats.",
+      },
+      metadataWarnings: [],
+      retractionAlert: null,
+      suggestedRewrite:
+        "Recent reviews suggest that ChatGPT offers educational opportunities such as personalized feedback and accessibility, while also posing threats including cheating, diminished critical thinking, and evaluation challenges in higher education (Rahman & Watanobe, 2023; doi:10.3390/app13095783).",
+      abstentionReason: null,
+      guardrailApplied:
+        "Causal-language guardrail: strong causal phrasing flagged against hedged/balanced abstract language.",
+      counterEvidence: [],
+      editState: "pending",
+    },
+    {
+      id: "claim-3",
+      rawText: c3,
+      normalizedClaim: c3.replace(/\([^)]*\)/g, "").trim(),
+      ...spanOf(c3),
+      causalStrength: "descriptive",
+      citation: {
+        raw: "(Singhal et al., 2023; doi:10.1038/s41586-023-06291-2)",
+        doi: "10.1038/s41586-023-06291-2",
+        authors: ["Singhal"],
+        year: 2023,
+      },
+      verdict: "OVERCLAIMED",
+      confidence: "high",
+      rationale:
+        "Quantitative mismatch detected: the draft states a '120-billion parameter' PaLM model, whereas the verified Nature abstract explicitly specifies '540-billion parameter'.",
+      verbatimQuote:
+        "In addition, we evaluate Pathways Language Model1 (PaLM, a 540-billion parameter LLM) and its instruction-tuned variant, Flan-PaLM2 on MultiMedQA.",
+      evidenceSource: {
+        sourceApi: "openalex",
+        id: "https://openalex.org/W4384071683",
+        title: "Large language models encode clinical knowledge",
+        authors: ["Karan Singhal", "Shekoofeh Azizi", "Tao Tu"],
+        year: 2023,
+        venue: "Nature",
+        doi: "10.1038/s41586-023-06291-2",
+        url: "https://doi.org/10.1038/s41586-023-06291-2",
+        abstract:
+          "Here, to address these limitations, we present MultiMedQA, a benchmark combining six existing medical question answering datasets spanning professional medicine, research and consumer queries and a new dataset of medical questions searched online, HealthSearchQA. We propose a human evaluation framework for model answers along multiple axes including factuality, comprehension, reasoning, possible harm and bias. In addition, we evaluate Pathways Language Model1 (PaLM, a 540-billion parameter LLM) and its instruction-tuned variant, Flan-PaLM2 on MultiMedQA.",
+        isRetracted: false,
+        citedByCount: 8311,
+        match: {
+          doiExact: true,
+          titleSimilarity: 0.5,
+          authorOverlap: 1,
+          yearDelta: 0,
+          compositeScore: 0.98,
+        },
+      },
+      candidatesChecked: 2,
+      apisQueried: ["openalex", "crossref"],
+      numericChecks: [
+        {
+          token: "120-billion",
+          kind: "unit",
+          status: "potential_mismatch",
+          sourceMatch: "540-billion",
+          note: 'Claim cites "120-billion", but source abstract reports "540-billion".',
+        },
+      ],
+      causalFlag: {
+        flagged: false,
+        claimSignals: [],
+        sourceHedgingSignals: ["limited", "benchmark"],
+        note: "No strong causal overreach markers detected.",
+      },
+      metadataWarnings: [],
+      retractionAlert: null,
+      suggestedRewrite:
+        "In clinical education benchmarks, the MultiMedQA evaluation relied on a 540-billion parameter PaLM model (and Flan-PaLM) to assess medical question answering (Singhal et al., 2023; doi:10.1038/s41586-023-06291-2).",
+      abstentionReason: null,
+      guardrailApplied:
+        "Numeric cross-check guardrail: downgraded VERIFIED because claim contains a figure diverging from the abstract.",
+      counterEvidence: [],
+      editState: "pending",
+    },
+    {
+      id: "claim-4",
+      rawText: c4,
+      normalizedClaim: c4.replace(/\([^)]*\)/g, "").trim(),
+      ...spanOf(c4),
+      causalStrength: "causal",
+      citation: {
+        raw: "(Hargrove & Lindholm, 2025; doi:10.1038/s41586-025-99999-z)",
+        doi: "10.1038/s41586-025-99999-z",
+        authors: ["Hargrove", "Lindholm"],
+        year: 2025,
+      },
+      verdict: "PHANTOM",
+      confidence: "high",
+      rationale:
+        "The cited DOI (10.1038/s41586-025-99999-z) did not resolve in CrossRef or OpenAlex. This is a strong indicator of a fabricated, mistyped, or unregistered citation.",
+      verbatimQuote: null,
+      evidenceSource: null,
+      candidatesChecked: 0,
+      apisQueried: ["openalex", "crossref"],
+      numericChecks: [
+        {
+          token: "38%",
+          kind: "percent",
+          status: "ungrounded",
+          note: "Source abstract unavailable to cross-check this quantity.",
+        },
+      ],
+      causalFlag: {
+        flagged: false,
+        claimSignals: [],
+        sourceHedgingSignals: [],
+        note: "No strong causal overreach markers detected.",
+      },
+      metadataWarnings: [],
+      retractionAlert: null,
+      suggestedRewrite: null,
+      abstentionReason: null,
+      guardrailApplied:
+        "DOI existence guardrail: cited DOI did not resolve in CrossRef or OpenAlex.",
+      counterEvidence: [],
+      editState: "pending",
+    },
+  ];
+
+  return {
+    draftText: text,
+    draftTitle: `${sample.title} (Illustrative Reference Snapshot)`,
+    claims,
+    summary: {
+      totalClaims: 4,
+      counts: {
+        VERIFIED: 1,
+        OVERCLAIMED: 2,
+        CONTRADICTED: 0,
+        PHANTOM: 1,
+        UNVERIFIABLE: 0,
+      },
+      retractedCount: 0,
+      integrityScore: 53,
+      verificationCoverage: 100,
+      providerUsed: {
+        available: true,
+        provider: "none",
+        model: "reference-snapshot",
+        source: "none",
+        endpointLabel: "Illustrative snapshot (connect an LLM key for live AI verification)",
+      },
+      apisUsed: ["openalex", "crossref"],
+      durationMs: 0,
+      completedAt: "2026-12-24T00:00:00.000Z",
+      limitations: [
+        "THIS IS AN ILLUSTRATIVE REFERENCE SNAPSHOT built from verified OpenAlex/CrossRef abstracts retrieved during development — click 'Run Forensic Audit' with a connected LLM key to execute a live AI run.",
+        "Verification relies on open-access metadata and abstracts from OpenAlex, CrossRef, and arXiv — full paywalled PDFs are not read.",
+        "Automated flags are assistive triage signals and must never be used alone as proof of academic misconduct.",
+      ],
+    },
+  };
+}
