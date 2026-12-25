@@ -70,6 +70,6 @@ Located in `/Users/apple/Downloads/Slay hack/demo-assets/`:
 2. Paste:
    - **GitHub URL:** `https://github.com/aiwithrajan/proofline`
    - **Live Demo URL:** `<YOUR_VERCEL_URL>`
-   - **Video URL:** `<YOUR_YOUTUBE_URL>`
+   - **Video URL:** https://youtu.be/RhmmYfynCM0
 3. Double-check Eligibility, team member credits, and deadline (**Dec 25, 2026 @ 5:00 PM EST / Dec 26, 2026 @ 3:30 AM IST**).
 4. Submit!

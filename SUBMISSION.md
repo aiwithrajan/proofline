@@ -1,6 +1,6 @@
 # SLAY HACKS 2026 — Devpost Submission Kit
 
-Copy and customize the fields below directly into your Devpost submission form. Verify all links and replace `<YOUR_LIVE_URL>`, `<YOUR_GITHUB_URL>`, and `<YOUR_VIDEO_URL>` before submitting.
+Copy and customize the fields below directly into your Devpost submission form. Verify all links and replace `<YOUR_LIVE_URL>` before submitting.
 
 ---
 
@@ -69,6 +69,6 @@ flowchart LR
 ## 6. Links & Verification
 - **Working Demo:** `<YOUR_LIVE_URL>`
 - **Source Code:** https://github.com/aiwithrajan/proofline
-- **Demo Video (2–4 min):** `<YOUR_VIDEO_URL>`
+- **Demo Video (1:08, narrated):** https://youtu.be/RhmmYfynCM0
 - **Automated Tests:** 18 Vitest unit tests (`npm test`) covering citation extraction, balanced-paren DOIs, OpenAlex abstract reconstruction, numeric mismatches, causal overreach, retraction overrides, missing-abstract abstention, word-level diffs, BibTeX parsing/correction, rate limiting, and snapshot math consistency.
 - **Built With:** Next.js, TypeScript, React, Tailwind CSS, OpenAlex API, CrossRef API, arXiv API, Zod, unpdf, Vitest, Gemini / OpenAI-compatible / Ollama.
