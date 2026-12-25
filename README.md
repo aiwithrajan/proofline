@@ -2,7 +2,7 @@
 
 **Verify every claim and catch hallucinated citations before you publish.**
 
-**[▶ Watch the 1:08 Demo Video](https://youtu.be/RhmmYfynCM0)** · **[Live GitHub Repo](https://github.com/aiwithrajan/proofline)**
+**[🚀 Live Demo](https://proofline-sandy.vercel.app)** · **[▶ Watch the 1:08 Demo Video](https://youtu.be/RhmmYfynCM0)** · **[GitHub Repo](https://github.com/aiwithrajan/proofline)**
 
 Proofline is an AI-assisted forensic verification workbench built for **SLAY HACKS 2026**. Paste a literature review, student essay, policy memo, or AI-generated draft and Proofline decomposes it into atomic claims, verifies every reference live against **OpenAlex**, **CrossRef**, and **arXiv**, applies deterministic anti-hallucination guardrails, and streams a side-by-side audit report with human-in-the-loop rewrites.
 

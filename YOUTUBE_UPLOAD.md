@@ -42,7 +42,7 @@ Chapters:
 0:57 Methodology & Responsible AI Disclosure
 
 GitHub: https://github.com/aiwithrajan/proofline
-Live Demo: <PASTE_VERCEL_URL_HERE>
+Live Demo: https://proofline-sandy.vercel.app
 
 Note: In this recording, the BibTeX verification runs live against OpenAlex & CrossRef; the Manuscript Claim Audit preview uses the clearly labeled Illustrative Reference Snapshot built from verified OpenAlex/CrossRef abstracts (connect a Gemini or OpenAI-compatible key for live AI runs).
 
@@ -69,7 +69,7 @@ Located in `/Users/apple/Downloads/Slay hack/demo-assets/`:
 1. Copy the text fields from [SUBMISSION.md](file:///Users/apple/Downloads/Slay%20hack/SUBMISSION.md).
 2. Paste:
    - **GitHub URL:** `https://github.com/aiwithrajan/proofline`
-   - **Live Demo URL:** `<YOUR_VERCEL_URL>`
+   - **Live Demo URL:** https://proofline-sandy.vercel.app
    - **Video URL:** https://youtu.be/RhmmYfynCM0
 3. Double-check Eligibility, team member credits, and deadline (**Dec 25, 2026 @ 5:00 PM EST / Dec 26, 2026 @ 3:30 AM IST**).
 4. Submit!
